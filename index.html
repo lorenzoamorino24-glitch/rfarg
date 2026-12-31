@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VK6rTUPXZ2uE49lF+Ikz/qeNAxwAhD8pz/yR1fBqQkc='; style-src 'sha256-6iIko0x/Wmr+CA/LY1Ba13gZZbX/102WEhbrVuihCxo='; img-src 'self' https://rfarg.com https://www.rfarg.com; connect-src 'self' https://rfarg.com https://www.rfarg.com https://api.web3forms.com; base-uri 'none'; form-action https://api.web3forms.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9uYML+zhuDZ2WFsaUH9ydpy7BrFFIBix8P1Pivs/rEU='; style-src 'sha256-wwt+x5YDdPmrPqj9weGhwNbbufxBfTBOOmP/jFn61nk='; img-src 'self' https://rfarg.com https://www.rfarg.com; connect-src 'self' https://rfarg.com https://www.rfarg.com https://api.web3forms.com; base-uri 'none'; form-action https://api.web3forms.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>RF ARG — Stock de ropa con RFID</title>
 <meta name="description" content="Control de stock con RFID para marcas de ropa en Argentina. Conteo, caja y antirrobo con una etiqueta por prenda.">
@@ -27,7 +27,7 @@ h1,.big{font-size:clamp(38px,min(5.4vw,9.4svh),84px);line-height:1.02;letter-spa
 .cap{padding-top:40px;padding-bottom:28px}
 .still{display:block;width:100%;height:auto}.tag,.ui{display:none}
 #local{margin-top:calc(var(--top)*-1)}#local:not(.live){padding-top:var(--top)}
-.live .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#f3f0ed}#caja .stage{background:#f2f3f4}#local.live{height:660vh}#caja.live{height:380vh}
+.live .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#f3f0ed}#caja .stage{background:#f2f3f4}#local.live{height:660vh}#caja.live{height:470vh}
 .live canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.live.drawn canvas{opacity:1}.live .still{display:none}.live.slow:not(.drawn) .still{display:block;position:absolute;inset:0;z-index:-1;height:100%;object-fit:cover}.live.slow:not(.drawn) .step.pic{opacity:1;visibility:visible;transform:none;z-index:2}.live.slow:not(.drawn) .step.pic:not(.on) .cap{opacity:0}
 .live .tag{display:block;position:absolute;left:0;top:0;margin:calc(var(--h)*-.5) 0 0 calc(var(--h)*-.25);will-change:transform;opacity:0}.live:not(.drawn) .tag{visibility:hidden}
 .hang{position:absolute;inset:0;perspective:calc(var(--h)*3.4);transform:rotate(-1.1deg);transform-origin:50% 6.65%}
@@ -75,8 +75,8 @@ footer .w{display:flex;justify-content:space-between;padding-top:26px;padding-bo
 </ul><p class="stat"><span data-t="k1">53 horas con código de barras.</span><span data-t="k2">2 horas con RFID.</span></p><p><span data-t="k3">Contar 10.000 prendas.</span> <a href="https://news.uark.edu/articles/14256/new-study-shows-rfid-significantly-improves-item-level-inventory-accuracy" rel="noopener" data-t="k4">Universidad de Arkansas, 2009</a></p></div></section>
 
 <div id="caja"><div class="stage">
-<div class="step up"><div class="w cap"><p class="big" data-t="x1">La caja, sin abrirla</p><p class="side"><b class="n">18</b> <span data-t="of18">de 18 remeras</span></p></div><img class="still" src="/img/still-5.webp" width="1600" height="1000" loading="lazy" alt="Una caja cerrada; arriba aparecen las remeras que tiene adentro, por color y talle"></div>
-<div class="step up"><div class="w cap"><p class="big" data-t="x2">Coincide con el pedido</p><p class="side" data-t="x3">Al recibir y al despachar</p></div><img class="still" src="/img/still-6.webp" width="1600" height="1000" loading="lazy" alt="La caja cerrada y las 18 remeras del pedido, todas con su tilde"></div>
+<div class="step up"><div class="w cap"><p class="big" data-t="x1">La caja, sin abrirla</p><p class="side"><b class="n">18</b> <span data-t="of18">de 18 remeras</span></p></div><img class="still" src="/img/still-5.webp" width="1600" height="1000" loading="lazy" alt="Una mano con una pistola lee las 18 remeras de una caja cerrada"></div>
+<div class="step up"><div class="w cap"><p class="big" data-t="x2">Coincide con el pedido</p><p class="side" data-t="x3">Al recibir y al despachar</p></div><img class="still" src="/img/still-6.webp" width="1600" height="1000" loading="lazy" alt="La caja abierta y las 18 remeras del pedido arriba, por color y talle, todas con su tilde"></div>
 <div class="ui" aria-hidden="true"><small data-t="uc">Conteo</small><b class="n">0</b><em data-t="of18">de 18 remeras</em><u></u></div>
 </div></div>
 
@@ -189,33 +189,55 @@ class Shop extends Scene{
     const still=this.hand(b,t,this.hnd(t),soft(.47,.60,t),now,dt,soft(.27,.31,t)*(1-soft(.485,.53,t)),12);return still||t>.27&&t<.53}
 }
 class Box extends Scene{
-  // the machine names what is inside: every read starts as a dot on the closed box and lands as a shirt with its size
+  // the machine counts the closed box, then the top opens like any shipping box and the shirts come out into their color and size
   // each shirt is drawn once, with its shadow and its size, and then only moved
   shirt(n,i){const id=n+i;if(this.made!==this.tw*this.k){this.made=this.tw*this.k;this.shirts={}}if(this.shirts[id])return this.shirts[id];const im=this.img['tee-'+n],s=this.tw*.93,h=s*im.height/im.width,m=this.tw*.2,w=s+m*2,t=h+m*2,c=document.createElement('canvas');c.width=Math.ceil(w*this.k*1.06);c.height=Math.ceil(t*this.k*1.06);const g=c.getContext('2d');g.scale(c.width/w,c.height/t);g.shadowColor='rgba(24,30,50,.3)';g.shadowBlur=this.tw*.11*this.k;g.shadowOffsetY=this.tw*.035*this.k;g.drawImage(im,m,m,s,h);g.shadowColor='transparent';g.fillStyle=n==='azul'?'#fff':'#16181d';g.font=`700 ${s*.27}px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('SML'[i],w/2,t/2+h*.05);return this.shirts[id]={c,w,h:t}}
-  flow(t){return 20.4*clamp((t-.20)/.44)}
-  count(t){return Math.min(18,this.flow(t))}
+  scan(t){return 18*clamp((t-.17)/.26)}
+  flow(t){return 20.4*clamp((t-.60)/.28)}
+  count(t){return this.scan(t)}
   plan(W,H,P){const bw=Math.max(W*1.05,H*(P?.76:.84)*1881/836),bh=bw*836/1881,w=P?Math.min(.74*W,.46*H):Math.min(.34*W,.60*H),x1=P?.47*W:.40*W,foot=H+3-bh+bh*(P?.90:.925);Object.assign(this,{bw,bh,foot});
-    this.cam=track([0,.05,.24,.68,.86,1],[[1,1,1.03,1.05,1.06,1.06],[W/2,W/2,x1,x1,W/2,W/2]]);this.box=w;
-    const fs=P?clamp(W*.036,12.5,18):clamp(W*.0135,15,20),lab=fs*(P?3.7:4.6),end=fs*(P?5.4:5.6),top=P?.225*H:.262*H,low=foot-w*1.05*977/1610,room=low-top,tw=Math.min((W*(P?.93:.62)-lab-end)/6.0,room*.27),gh=tw*3.42;Object.assign(this,{fs,lab,end,tw,row:tw*1.16,gy:top+Math.max(0,(room-gh)*.5)+tw*.55});
+    this.cam=track([0,.05,.17,.46,.58,1],[[1,1,1.03,1.05,1.06,1.06],[W/2,W/2,x1,x1,W/2,W/2]]);this.box=w;
+    const fs=P?clamp(W*.036,12.5,18):clamp(W*.0135,15,20),lab=fs*(P?3.7:4.6),end=fs*(P?5.4:5.6),top=P?.225*H:.262*H,low=foot-w*1.05*977/1610-w*.10,room=low-top,tw=Math.min((W*(P?.93:.62)-lab-end)/6.0,room*.27),gh=tw*3.42;Object.assign(this,{fs,lab,end,tw,row:tw*1.16,gy:top+Math.max(0,(room-gh)*.5)+tw*.55});
     const big=(y,w)=>Math.max(w,(H*1.02-y)/(1-ARM.c[1])),wc=P?1.12*W:Math.min(.52*W,.90*H),yc=P?.735*H:.665*H,xc=P?.82*W:Math.min(.82*W,x1+w*.55+.16*W),v=big(yc,wc);
-    this.hnd=track([0,.06,.20,.40,.66,.80,1],[[W+v*.3,W+v*.3,xc,xc-.01*W,xc-.004*W,W+v*.32,W+v*.32],[yc+.06*H,yc+.06*H,yc,yc-.01*H,yc,yc+.06*H,yc+.06*H],[v,v,v,v,v,v,v],[-.12,-.12,-.27,-.29,-.26,-.12,-.12]])}
+    this.hnd=track([0,.03,.16,.30,.45,.56,1],[[W+v*.3,W+v*.3,xc,xc-.01*W,xc-.004*W,W+v*.32,W+v*.32],[yc+.06*H,yc+.06*H,yc,yc-.01*H,yc,yc+.06*H,yc+.06*H],[v,v,v,v,v,v,v],[-.12,-.12,-.27,-.29,-.26,-.12,-.12]])}
+  // measures are the box picture's own pixels. at: a point of the top, across, back (1 = back edge) and up
+  at(X,d,Z){const s=1/(1+.027*d);return [780+65*d+(X-763.5)*s,121-105*d-Z*.966*s]}
+  // one flap: hinge A-B, free edge D-C. its outside is the picture's own top, its inside plain cardboard
+  flap(g,A,B,C,D,src,dark){const area=(B[0]-A[0])*(D[1]-A[1])-(B[1]-A[1])*(D[0]-A[0]),out=area*src[4]>0,[sx,sy,sw,sh]=out?src:[420,440,800,460];
+    g.save();g.beginPath();for(const q of [A,B,C,D])g.lineTo(q[0],q[1]);g.closePath();g.fillStyle='#b98755';g.fill();g.save();g.clip();
+    const ux=(B[0]-A[0]+C[0]-D[0])/2/sw,uy=(B[1]-A[1]+C[1]-D[1])/2/sw,vx=(D[0]-A[0]+C[0]-B[0])/2/sh,vy=(D[1]-A[1]+C[1]-B[1])/2/sh,mx=(A[0]+B[0]+C[0]+D[0])/4,my=(A[1]+B[1]+C[1]+D[1])/4;g.transform(ux,uy,vx,vy,mx,my);g.drawImage(this.img.box,sx,sy,sw,sh,-sw*.515,-sh*.52,sw*1.03,sh*1.04);
+    const f=g.createLinearGradient(0,-sh/2,0,sh/2),q=out?dark*.6:dark;f.addColorStop(0,`rgba(48,29,12,${q+(out?.05:.20)})`);f.addColorStop(.4,`rgba(48,29,12,${q})`);f.addColorStop(1,`rgba(48,29,12,${q*.6})`);g.fillStyle=f;g.fillRect(-sw,-sh,sw*2,sh*2);g.restore();
+    g.lineCap='round';g.lineJoin='round';g.strokeStyle='#8d6136';g.lineWidth=9;g.beginPath();g.moveTo(...D);g.lineTo(...C);g.stroke();g.strokeStyle='#dcb283';g.lineWidth=5;g.stroke();g.strokeStyle='rgba(110,74,40,.55)';g.lineWidth=2.5;for(const [a,b] of [[A,D],[B,C]]){g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}g.restore()}
+  // long flaps first, then the short ones: m and n go from 0 (shut) to 1 (open)
+  back(g,m,n){const P=(...q)=>this.at(...q),A=P(0,0,0),B=P(1527,0,0),C=P(1527,1,0),D=P(0,1,0);g.save();g.beginPath();for(const q of [A,B,C,D])g.lineTo(q[0],q[1]);g.closePath();g.clip();let f=g.createLinearGradient(0,14,0,124);f.addColorStop(0,'#8a6038');f.addColorStop(1,'#33220f');g.fillStyle=f;g.fillRect(0,0,1610,140);g.beginPath();g.moveTo(...D);g.lineTo(D[0],140);g.lineTo(0,140);g.closePath();g.fillStyle='rgba(36,22,10,.45)';g.fill();g.restore();
+    const a=2.27*m,d=1-.5*Math.cos(a),Z=192*Math.sin(a);this.flap(g,P(0,1,0),P(1527,1,0),P(1527,d,Z),P(0,d,Z),[90,18,1490,50,1],mix(.30,.06,soft(0,.7,m)));
+    this.side(g,n,0)}
+  side(g,n,R){const a=3.55*n,X=192*Math.cos(a),Z=192*Math.sin(a),x=R?1527:0,q=R?1527-X:X;this.flap(g,this.at(x,0,0),this.at(x,1,0),this.at(q,1,Z),this.at(q,0,Z),[420,440,400,300,R?-1:1],R?mix(.42,.10,soft(.3,1,n)):mix(.42,.16,soft(.3,1,n)))}
+  front(g,m,n){g.save();g.beginPath();for(const [X,Y] of [[0,122],[1541,122],[1592,12],[1610,12],[1610,977],[0,977]])g.lineTo(X,Y);g.closePath();g.clip();g.drawImage(this.img.box,0,0);const sh=soft(.45,1,m);if(sh){const f=g.createLinearGradient(0,120,0,260);f.addColorStop(0,`rgba(40,24,10,${.42*sh})`);f.addColorStop(1,'rgba(40,24,10,0)');g.fillStyle=f;g.fillRect(12,120,1534,140)}g.restore();
+    this.side(g,n,1);const a=3.09*m,d=.5*Math.cos(a),Z=192*Math.sin(a);this.flap(g,this.at(0,0,0),this.at(1527,0,0),this.at(1527,d,Z),this.at(0,d,Z),[60,68,1490,50,-1],mix(.02,.10,m))}
   draw(g,b,t,now,dt){const {W,H,img,bw,bh,tw,fs}=this,[z,x]=this.cam(t),vw=bw*z,vh=bh*z,y0=H+3-bh,py=H+3-bh*.55;g.fillStyle='#f2f3f4';g.fillRect(0,0,W,H);const vx=clamp(W/2-vw/2+(x-W/2)*.25,W-vw,0),vy=Math.max(H-vh,py-(py-y0)*z);g.drawImage(img.depot,vx,vy,vw,vh);g.globalAlpha=.9;g.drawImage(img['depot-soft'],vx,vy,vw,vh);
     const veil=g.createLinearGradient(0,vy,0,vy+vh*.752);veil.addColorStop(0,'rgba(242,243,244,.75)');veil.addColorStop(.6,'rgba(242,243,244,.62)');veil.addColorStop(1,'rgba(242,243,244,.25)');g.globalAlpha=soft(.04,.22,t);g.fillStyle=veil;g.fillRect(0,0,W,vy+vh*.752);g.globalAlpha=1;
     const ty=.752,m=836*ty;g.drawImage(img.depot,0,m,1881,836-m,vx,vy+vh*ty,vw,vh*(1-ty));
-    const w=this.box*z,k=w/1610,h=977*k,y=vy+(this.foot-y0)*z-960*k,l=x-w/2;shadow(g,x,y+946*k,w*.60,w*.06,.42);shadow(g,x-w*.02,y+950*k,w*.50,w*.022,.55);g.drawImage(img.box,l,y,w,h);
-    const c=this.flow(t),names=['blanca','gris','azul'],lang=[WORD.cw,WORD.cg,WORD.cn],full=[0,0,0],gx=(this.tall?W/2:x)-(this.lab+this.end+6*tw)/2+this.lab,read=[2,13,7,0,10,16,5,12,3,8,17,1,14,6,11,4,15,9],F='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
-    for(let i=0;i<18;i++){const e=clamp((c-i)/2.4);if(!e)continue;const q=read[i],R=q/6|0,C=q%6,sx=gx+(C+.5)*tw,sy=this.gy+R*this.row,ox=l+w*(.14+.72*C/5),oy=y+h*(.50+.17*R),u=soft(.16,.92,e),X=mix(ox,sx,u),Y=mix(oy,sy,u)-Math.sin(Math.PI*u)*H*.02,a=soft(.34,.62,e),pop=e<.16?soft(0,.16,e):1;if(e>.88)full[R]++;
-      if(a<1){g.globalAlpha=(1-a)*Math.min(1,e*12);const r=clamp(tw*.085,4,7)*pop*(1+a*1.5);g.beginPath();g.arc(X,Y,r*1.42,0,TAU);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(X,Y,r,0,TAU);g.fillStyle=BLUE;g.fill()}
-      if(a>0){const o=this.shirt(names[R],C>>1),f=mix(.35,1,soft(.34,.95,e));g.globalAlpha=a;g.drawImage(o.c,X-o.w*f/2,Y-o.h*f/2,o.w*f,o.h*f)}}
+    const w=this.box*z,k=w/1610,h=977*k,y=vy+(this.foot-y0)*z-960*k,l=x-w/2;shadow(g,x,y+946*k,w*.60,w*.06,.42);shadow(g,x-w*.02,y+950*k,w*.50,w*.022,.55);
+    const c=this.flow(t),names=['blanca','gris','azul'],lang=[WORD.cw,WORD.cg,WORD.cn],full=[0,0,0],gx=(this.tall?W/2:x)-(this.lab+this.end+6*tw)/2+this.lab,F='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif',long=soft(.475,.575,t),short=soft(.535,.625,t),read=[2,13,7,0,10,16,5,12,3,8,17,1,14,6,11,4,15,9];
+    for(let i=0;i<18;i++){const e=clamp((c-i)/2.4);if(e>.9)full[i/6|0]++}
+    const inBox=f=>{g.save();g.translate(l,y);g.scale(k,k);f();g.restore()};
+    if(!long)g.drawImage(img.box,l,y,w,h);else inBox(()=>this.back(g,long,short));
+    // each shirt goes straight up out of the box, behind the front wall, and settles in its place
+    for(let i=0;i<18;i++){const e=clamp((c-i)/2.4);if(!e)continue;const R=i/6|0,C=i%6,sx=gx+(C+.5)*tw,sy=this.gy+R*this.row,ox=l+([314,810,1306][R]+(C%2?46:-46))*k,oy=y+205*k,u=soft(0,1,e),v=1-u,X=v*v*ox+2*u*v*ox+u*u*sx,Y=v*v*oy+2*u*v*Math.min(sy,oy)+u*u*sy,o=this.shirt(names[R],C>>1),f=mix(.74,1,soft(.15,.85,e));
+      if(e<1){g.save();g.translate(X,Y);g.rotate(clamp((sx-ox)/W,-.5,.5)*.5*Math.sin(Math.PI*u));g.drawImage(o.c,-o.w*f/2,-o.h*f/2,o.w*f,o.h*f);g.restore()}else g.drawImage(o.c,X-o.w/2,Y-o.h/2,o.w,o.h)}
+    if(long)inBox(()=>this.front(g,long,short));
+    // every read is a dot on the closed box
+    const seen=1-soft(.44,.49,t);if(seen>0)for(let i=0;i<18;i++){const e=clamp((this.scan(t)-i)/1.2);if(!e)continue;const q=read[i],r=clamp(tw*.085,4,7)*(1+.55*Math.sin(Math.PI*e))*soft(0,.4,e);g.globalAlpha=seen;const X=l+w*(.14+.70*(q%6)/5),Y=y+h*(.50+.17*(q/6|0));g.beginPath();g.arc(X,Y,r*1.42,0,TAU);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(X,Y,r,0,TAU);g.fillStyle=BLUE;g.fill()}g.globalAlpha=1;
     // one line per color, filled in as it is read, with its check
-    const on=soft(.13,.20,t);if(on)for(let R=0;R<3;R++){const Y=this.gy+R*this.row,ok=soft(.655+R*.018,.70+R*.018,t);g.globalAlpha=on;g.textBaseline='middle';g.textAlign='left';g.font=`650 ${fs}px ${F}`;g.fillStyle='#16181d';g.fillText(lang[R],gx-this.lab,Y);g.font=`500 ${fs}px ${F}`;g.fillStyle='#5d6371';const s=`${full[R]} ${WORD.of} 6`,X=gx+6*tw+fs*.7;g.fillText(s,X,Y);
+    const on=soft(.57,.62,t);if(on)for(let R=0;R<3;R++){const Y=this.gy+R*this.row,ok=soft(.71+R*.082,.745+R*.082,t);g.globalAlpha=on;g.textBaseline='middle';g.textAlign='left';g.font=`650 ${fs}px ${F}`;g.fillStyle='#16181d';g.fillText(lang[R],gx-this.lab,Y);g.font=`500 ${fs}px ${F}`;g.fillStyle='#5d6371';const s=`${full[R]} ${WORD.of} 6`,X=gx+6*tw+fs*.7;g.fillText(s,X,Y);
       if(ok){const r=fs*.62,cx=X+g.measureText(`6 ${WORD.of} 6`).width+fs*1.05,e=ok<1?1+2.2*(ok-1)**3+1.2*(ok-1)**2:1;g.globalAlpha=Math.min(1,ok*2);g.beginPath();g.arc(cx,Y,r*e,0,TAU);g.fillStyle=BLUE;g.fill();g.strokeStyle='#fff';g.lineWidth=r*.24;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(cx-r*.42*e,Y+r*.02);g.lineTo(cx-r*.1*e,Y+r*.34*e);g.lineTo(cx+r*.45*e,Y-r*.33*e);g.stroke()}}g.globalAlpha=1;
-    const still=this.hand(b,t,this.hnd(t),0,now,dt,soft(.17,.22,t)*(1-soft(.62,.68,t)),18,[x,y+h*.62]);return still||t>.17&&t<.68}
+    const still=this.hand(b,t,this.hnd(t),0,now,dt,soft(.14,.19,t)*(1-soft(.42,.46,t)),18,[x,y+h*.62]);return still||t>.14&&t<.46}
 }
 let raf=0,before=0,late=0,cut=1; const head=document.querySelector('header'), kids=['#local','#caja'].map(q=>document.querySelector(q));
 const wake=()=>{if(!raf){if(performance.now()-before>120)before=performance.now()-16;raf=requestAnimationFrame(tick)}};
 const all=()=>{for(const s of scenes)s.load()}, back=()=>{size();setTimeout(()=>{for(const s of scenes)s.check()},250)};
-const scenes=[new Shop(document.querySelector('#local'),['store','store-soft','rack','rack-soft','cotton','cotton-soft'],p=>p<.15?0:p<.20?-1:p<.50?1:p<.78?-1:p<.868?2:p<.925?-1:3),new Box(document.querySelector('#caja'),['depot','depot-soft','box','tee-blanca','tee-gris','tee-azul'],p=>p<.70?0:p<.75?-1:1)];
+const scenes=[new Shop(document.querySelector('#local'),['store','store-soft','rack','rack-soft','cotton','cotton-soft'],p=>p<.15?0:p<.20?-1:p<.50?1:p<.78?-1:p<.868?2:p<.925?-1:3),new Box(document.querySelector('#caja'),['depot','depot-soft','box','tee-blanca','tee-gris','tee-azul'],p=>p<.46?0:p<.52?-1:1)];
 function tick(now){raf=0;const dt=Math.min(250,Math.max(1,now-before));before=now;late=dt>=250?late:late*.9+(dt>42?.1:0);if(late>.62&&cut>.5){cut=Math.max(.5,cut*.75);late=0;for(const s of scenes)s.size(cut)}let live=false;for(const s of scenes)if(s.near&&s.tick(now,dt))live=true;if(live||scenes.some(s=>s.near&&now-s.moved<220))wake()}
 const scroll=()=>{const n=performance.now();for(const s of scenes)s.scroll(n);head.classList.toggle('over',kids.some(e=>{const r=e.getBoundingClientRect(),h=head.offsetHeight*.5;return r.top<=h&&r.bottom>h}));wake()};
 const size=()=>{for(const s of scenes)s.size(cut);scroll()};
