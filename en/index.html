@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n5uY/bWaWLgWVeorTAUYYjMh+79fuVGG+PIDQ4/dOPk='; style-src 'sha256-y0r5VD7+qEi94ebuGVwYs9PqDDo6XyiSFq7Gp7hnDo0='; img-src 'self'; connect-src 'self' https://api.web3forms.com; base-uri 'none'; form-action https://api.web3forms.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n5uY/bWaWLgWVeorTAUYYjMh+79fuVGG+PIDQ4/dOPk='; style-src 'sha256-wwka2oiB0bBv6QjB/44DO3Y6bJ6zhmQgnwy0G+tw05Y='; img-src 'self'; connect-src 'self' https://api.web3forms.com; base-uri 'none'; form-action https://api.web3forms.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>RF ARG — RFID stock control for clothing</title>
 <meta name="description" content="RFID stock control for clothing brands in Argentina. Counting, checkout and anti-theft with one tag per item.">
@@ -43,7 +43,7 @@ h2{font-size:clamp(32px,4vw,54px);line-height:1.05;letter-spacing:-.035em;font-w
 dl{margin:0}dl div{padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 40px}dt{font-weight:650;font-size:17px;letter-spacing:-.01em}dd{margin:0;color:var(--soft);max-width:38em}
 #ofrece{padding-bottom:clamp(90px,11vw,170px)}.offer{margin:0;padding:0;list-style:none}.offer li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);gap:10px clamp(28px,4vw,64px);padding:clamp(26px,2.6vw,38px) 0;border-top:1px solid var(--line)}.offer h3{margin:0;font-size:clamp(26px,2.5vw,36px);line-height:1.1;letter-spacing:-.03em;font-weight:700}.offer p{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.45}.offer p+p{color:var(--soft)}.offer b{display:block;color:var(--blue);font-weight:680}
 .stat{margin:clamp(70px,8vw,120px) 0 0;font-size:clamp(34px,5vw,72px);line-height:1.06;letter-spacing:-.04em;font-weight:710}.stat span{display:block;color:#a3a9b5}.stat span+span{color:var(--blue)}.stat+p{margin:20px 0 0;font-size:clamp(17px,1.4vw,20px);color:var(--soft)}.stat+p a{color:inherit;text-underline-offset:4px}
-.lang{display:flex;gap:4px;margin-left:-6px}.lang a{display:grid;place-items:center;min-width:36px;height:32px;padding:0 8px;border-radius:9px;background:rgba(22,26,40,.06);color:#7b8190;font-size:13.5px;font-weight:600;letter-spacing:.02em}.lang a[aria-current]{background:rgba(22,26,40,.13);color:var(--ink)}
+.lang{display:flex;align-items:center;gap:9px}.lang a{padding:8px 0;color:#8a90a0}.lang a[aria-current]{color:var(--ink)}.lang i{width:1px;height:14px;background:#b9bec9}
 .end{background:var(--blue);color:#fff;margin-top:clamp(90px,11vw,160px)}.end .w{padding-top:clamp(60px,8vw,110px);padding-bottom:clamp(60px,8vw,110px)}.end h2{margin-bottom:16px}
 .end .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px clamp(32px,6vw,100px)}
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 16px}form .all{grid-column:1/-1}label{display:block;font-size:15px;font-weight:600}label em{font-style:normal;font-weight:700;margin-left:6px;opacity:0}label.miss em{opacity:1}input,textarea{display:block;width:100%;margin-top:7px;padding:14px 16px;border:2px solid transparent;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:400;resize:vertical}input:focus,textarea:focus{outline:3px solid rgba(255,255,255,.55);outline-offset:0}label.miss input{border-color:#ff4d42}.trap{position:absolute;left:-9999px;width:1px;height:1px}
@@ -56,7 +56,7 @@ footer .w{display:flex;justify-content:space-between;padding-top:26px;padding-bo
 </style>
 </head>
 <body>
-<header class="over"><div class="w"><a class="brand" href="/en/">RF ARG</a><nav><a href="#preguntas" data-t="nq">Questions</a><a href="#contacto" data-t="nc">Contact</a><div class="lang"><a href="/en/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a><a href="/" hreflang="es" lang="es" aria-label="Español" >ES</a></div></nav></div></header>
+<header class="over"><div class="w"><a class="brand" href="/en/">RF ARG</a><nav><a href="#preguntas" data-t="nq">Questions</a><a href="#contacto" data-t="nc">Contact</a><div class="lang"><a href="/en/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a><i aria-hidden="true"></i><a href="/" hreflang="es" lang="es" aria-label="Español" >ES</a></div></nav></div></header>
 <main>
 <div id="local"><div class="stage">
 <div class="step up on"><div class="w cap"><h1 data-t="h1">Count clothes without touching them</h1></div><img class="still" src="/img/still-1.webp" width="1600" height="1000" loading="lazy" alt="A clothing store with a rail of shirts in several colors"></div>
